@@ -1,16 +1,19 @@
 def lcs_recursive(sequence_a: str, sequence_b: str) -> str:
     """Find the longest common subsequence using direct recursion."""
 
-    if not sequence_a or not sequence_b:
-        return ""
+    def solve(i: int, j: int) -> str:
+        # Base case
+        if i == 0 or j == 0:
+            return ""
 
-    if sequence_a[-1] == sequence_b[-1]:
-        return (
-            lcs_recursive(sequence_a[:-1], sequence_b[:-1])
-            + sequence_a[-1]
-        )
+        # Matching characters
+        if sequence_a[i - 1] == sequence_b[j - 1]:
+            return solve(i - 1, j - 1) + sequence_a[i - 1]
 
-    left = lcs_recursive(sequence_a[:-1], sequence_b)
-    right = lcs_recursive(sequence_a, sequence_b[:-1])
+        # Explore both subproblems
+        left = solve(i - 1, j)
+        right = solve(i, j - 1)
 
-    return max(left, right, key=len)
+        return max(left, right, key=len)
+
+    return solve(len(sequence_a), len(sequence_b))
