@@ -20,7 +20,11 @@ to the Longest Common Subsequence (LCS) problem.
 
 ## Requirements
 
-- Python 3
+- Python 3 (tested with Python 3.15.2).
+- Matplotlib (optional, for chart generation only).
+
+All algorithms, unit tests, dataset generation and
+performance benchmarks use the Python standard library.
 
 ## Usage
 
