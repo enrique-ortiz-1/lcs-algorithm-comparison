@@ -1,18 +1,26 @@
 from algorithms.recursive import lcs_recursive
+from algorithms.dynamic_programming import lcs_dynamic
 
 
 def main():
     sequence_a = "ABCDGH"
     sequence_b = "AEDFHR"
 
-    result = lcs_recursive(sequence_a, sequence_b)
+    algorithms = {
+        "Direct Recursion": lcs_recursive,
+        "Dynamic Programming": lcs_dynamic,
+    }
 
     print("LCS Algorithm Comparison")
-    print("Algorithm: Direct Recursion")
     print(f"Sequence A: {sequence_a}")
     print(f"Sequence B: {sequence_b}")
-    print(f"LCS: {result}")
-    print(f"LCS length: {len(result)}")
+
+    for name, algorithm in algorithms.items():
+        result = algorithm(sequence_a, sequence_b)
+
+        print(f"\nAlgorithm: {name}")
+        print(f"LCS: {result}")
+        print(f"LCS length: {len(result)}")
 
 
 if __name__ == "__main__":
