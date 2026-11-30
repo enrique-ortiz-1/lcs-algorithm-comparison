@@ -1,5 +1,6 @@
 from algorithms.recursive import lcs_recursive
 from algorithms.dynamic_programming import lcs_dynamic
+from algorithms.hirschberg import lcs_hirschberg
 
 
 def main():
@@ -8,6 +9,7 @@ def main():
 
     algorithms = {
         "Direct Recursion": lcs_recursive,
+        "Hirschberg": lcs_hirschberg,
         "Dynamic Programming": lcs_dynamic,
     }
 
